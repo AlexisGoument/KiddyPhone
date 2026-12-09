@@ -34,7 +34,13 @@ def get_config() -> Config:
         raise TypeError("WORKING_DIR must be a path in config.json.")
     if not isinstance(token, str) or not token:
         raise ValueError("TOKEN must be a non-empty string in config.json.")
-    if not isinstance(chat_id, (str, int)) or isinstance(chat_id, bool) or not str(chat_id):
-        raise ValueError("CHAT_ID must be a non-empty string or integer in config.json.")
+    if (
+        not isinstance(chat_id, (str, int))
+        or isinstance(chat_id, bool)
+        or not str(chat_id)
+    ):
+        raise ValueError(
+            "CHAT_ID must be a non-empty string or integer in config.json."
+        )
 
     return Config(working_dir=working_dir, token=token, chat_id=chat_id)

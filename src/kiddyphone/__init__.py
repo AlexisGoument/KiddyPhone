@@ -6,7 +6,9 @@ from gpiozero import Button
 from kiddyphone.sound_engine import sound_engine
 from kiddyphone.telegram import send_voice_message
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
+logging.basicConfig(
+    level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s"
+)
 logger = logging.getLogger(__name__)
 
 
