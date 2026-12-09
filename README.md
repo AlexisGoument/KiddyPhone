@@ -101,12 +101,14 @@ arecord -D plughw:1,0 -f cd -d 5 test.wav && aplay -D plughw:1,0 test.wav
 
    Dependencies are declared in `pyproject.toml` and locked in `uv.lock`. Re-run `uv sync` after changing dependencies.
 
-4. Copy the example configuration file and add your Telegram Bot Token and Chat IDs:
+4. Copy the example configuration file and set the audio directory, Telegram Bot Token, and Chat ID:
 
    ```bash
    cp config.example.json config.json
    nano config.json
    ```
+
+   Set `WORKING_DIR` to the directory used for audio files, `TOKEN` to your bot token, and `CHAT_ID` to the recipient's chat ID. The application loads `config.json` from the project root.
 
 5. Start the application:
 
@@ -122,7 +124,7 @@ kiddyphone/
 ├── README.md               # Project documentation
 ├── pyproject.toml          # Project metadata and Python dependencies
 ├── uv.lock                 # Reproducible dependency lock file
-├── config.example.json     # Configuration template (Bot Token, Chat IDs, GPIO pins)
+├── config.example.json     # Configuration template (audio directory and Telegram credentials)
 ├── config.json             # Active configuration (ignored by git)
 ├── main.py                 # Main script (GPIO handling, audio, and Telegram API)
 ├── sounds/                 # System sounds (recording start/end beeps)

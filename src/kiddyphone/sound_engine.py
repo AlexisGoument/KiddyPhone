@@ -2,12 +2,15 @@ import logging
 import signal
 import subprocess
 import time
+from pathlib import Path
 
-WORKING_DIR = "/tmp"
+from kiddyphone.config import get_config
+
 
 class SoundEngine:
     def __init__(self):
         self.logger = logging.getLogger(__name__)
+        self.config = get_config()
         self.is_recording = False
         self.recording_process: subprocess.Popen | None = None
 
@@ -26,12 +29,14 @@ class SoundEngine:
         self.is_recording = False
 
     def play_last_received_message_from(self, contact: str):
-        self.play_sound(f"{WORKING_DIR}/{contact}_received.wav")
+        file_path = self.config.working_dir / f"{contact}_received.wav"
+        self.play_sound(str(file_path))
 
     def start_recording_message(self, contact: str):
         self.logger.info("Start recording message for %s", contact)
+        file_path = self.config.working_dir / f"{contact}_recorded.wav"
+        self.recording_process = subprocess.Popen(["arecord", "-f", "cd", "-t", "wav", str(file_path)])
         self.is_recording = True
-        self.recording_process = subprocess.Popen(["arecord", "-f", "cd", "-t", "wav", f"{WORKING_DIR}/{contact}_recorded.wav"])
         self.play_start_recording_sound()
 
     def stop_recording_message(self):
