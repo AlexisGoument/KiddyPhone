@@ -8,7 +8,7 @@ from pathlib import Path
 class Config:
     working_dir: Path
     token: str
-    chat_id: str | int
+    chat_id: str
 
 
 @cache
