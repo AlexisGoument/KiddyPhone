@@ -43,7 +43,8 @@ class SoundEngine:
 
         self.recording_process = self.__record_raw_audio()
         self.encoding_process = self.__encode_to_ogg_opus(message_path)
-        self.recording_process.stdout.close()  # Allow arecord to receive SIGPIPE properly when it stops
+        if self.recording_process.stdout:
+            self.recording_process.stdout.close()  # Allow arecord to receive SIGPIPE properly when it stops
 
         self.is_recording = True
         self.__play_start_recording_sound()
@@ -86,7 +87,7 @@ class SoundEngine:
                 "24k",
                 message_path,
             ],
-            stdin=self.recording_process.stdout,
+            stdin=self.recording_process.stdout,  # ty: ignore[missing-union-attribute]
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
         )
